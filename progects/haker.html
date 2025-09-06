@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker Terminal</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      padding: 20px;
+    }
+
+    .terminal {
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      padding: 15px;
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px #00ff00;
+      min-height: 300px;
+    }
+
+    .line {
+      margin: 5px 0;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #00ff00;
+      margin-left: 3px;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      50% { background: transparent; }
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      outline: none;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" id="terminal">
+    <div class="line">Welcome to <b>Hacker Terminal</b> v1.0</div>
+    <div class="line">Type <b>help</b> to see available commands.</div>
+    <div class="line">----------------------------------------</div>
+    <div class="line">
+      <span>$</span> <input type="text" id="command" autofocus>
+      <span class="cursor"></span>
+    </div>
+  </div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const input = document.getElementById("command");
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        const command = input.value.trim();
+        const newLine = document.createElement("div");
+        newLine.classList.add("line");
+
+        if (command === "help") {
+          newLine.innerHTML = "Available commands: help, clear, about, hack";
+        } else if (command === "about") {
+          newLine.innerHTML = "This is a fake hacker terminal created for fun 😎";
+        } else if (command === "hack") {
+          newLine.innerHTML = "Hacking the system... <b>Access Granted!</b>";
+        } else if (command === "clear") {
+          terminal.innerHTML = "";
+        } else if (command !== "") {
+          newLine.innerHTML = "Unknown command: " + command;
+        }
+
+        if (command !== "clear") {
+          terminal.insertBefore(newLine, input.parentElement);
+        }
+
+        input.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
